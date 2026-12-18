@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><title>Editar</title></head>
+<body>
+  <h1>Editar pessoa</h1>
+  <form action="/editar/<%= pessoa._id %>" method="POST">
+    <input type="text" name="nome" value="<%= pessoa.nome %>" required>
+    <input type="email" name="email" value="<%= pessoa.email %>" required>
+    <button type="submit">Salvar</button>
+  </form>
+  <a href="/">Voltar</a>
+</body>
+</html>

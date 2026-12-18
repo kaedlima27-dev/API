@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><title>CRUD Pessoas</title></head>
+<body>
+  <h1>Cadastro de Pessoas</h1>
+
+  <form action="/criar" method="POST">
+    <input type="text" name="nome" placeholder="Nome" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <h2>Lista</h2>
+  <ul>
+    <% pessoas.forEach(p => { %>
+      <li>
+        <%= p.nome %> - <%= p.email %>
+        <a href="/editar/<%= p._id %>">Editar</a>
+        <form action="/deletar/<%= p._id %>" method="POST" style="display:inline">
+          <button type="submit">Excluir</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
